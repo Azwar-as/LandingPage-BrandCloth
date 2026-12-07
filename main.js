@@ -22,6 +22,7 @@ const SPRITE = `
   <symbol id="g-cap" viewBox="0 0 200 220"><path d="M40 132q0-70 60-70t60 70z"/><path d="M40 132q70-12 146 6 4 12-10 12-66-10-136-8z"/><path d="M100 62v70" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/></symbol>
   <symbol id="g-tote" viewBox="0 0 200 220"><path d="M76 84q0-54 24-54t24 54" fill="none" stroke="currentColor" stroke-width="8"/><path d="M52 82h96l8 122H44z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-bagplus" viewBox="0 0 24 24"><path d="M5 8h14l-.6 6M9 8V6a3 3 0 0 1 6 0v2M12.5 21H6L5 8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M18 15v6M15 18h6" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5"/></symbol>
@@ -39,13 +40,10 @@ const navLinks = NAV.map((n) =>
   `<a href="${n.href}"${n.page === page || (n.page === 'toko' && page === 'produk') ? ' aria-current="page"' : ''}>${n.label}</a>`
 ).join('');
 
-// DUMMY: isi pengumuman
-const ANNOUNCE = ['Rilisan baru: Arsip 07 “Lampu Teplok” — Jumat, 19.00 WIB', 'Restock kemeja kerja hitam ukuran M & L', 'Pengiriman ke seluruh Indonesia'];
-const announceItems = (hidden) => ANNOUNCE.map((t) => `<span${hidden ? ' aria-hidden="true"' : ''}>${t}</span><span aria-hidden="true">✦</span>`).join('');
+const CURRENCY = '<span class="currency"><span class="flag" aria-hidden="true"></span>IDR</span>';
 
 const HEADER = `
 <a class="skip" href="#main">Lewati ke konten</a>
-<div class="announce" aria-label="Pengumuman"><div class="announce__track">${announceItems(false)}${announceItems(true)}</div></div>
 <header class="header">
   <div class="header__inner">
     <button class="icon-btn header__menu" type="button" data-open="menu" aria-label="Buka menu"><svg><use href="#i-menu"/></svg></button>
@@ -54,37 +52,22 @@ const HEADER = `
       <span class="wordmark__name">Senjakala</span><span class="wordmark__sub">Pakaian &amp; Arsip</span>
     </a>
     <div class="utils">
-      <span class="currency" title="Mata uang">IDR</span>
-      <a class="icon-btn hide-sm" href="toko.html" aria-label="Cari produk"><svg><use href="#i-search"/></svg></a>
-      <button class="icon-btn hide-sm" type="button" aria-label="Akun"><svg><use href="#i-user"/></svg></button>
+      ${CURRENCY}
       <button class="icon-btn cart-btn" type="button" data-open="cart" aria-label="Keranjang, 0 barang">
         <svg><use href="#i-bag"/></svg><span class="cart-count" data-cart-count>0</span>
       </button>
+      <button class="icon-btn" type="button" aria-label="Akun"><svg><use href="#i-user"/></svg></button>
     </div>
   </div>
 </header>`;
 
 const FOOTER = `
-<section class="newsletter" aria-labelledby="nl-title">
-  <div>
-    <h2 id="nl-title" class="h2">Kabar sebelum rilis.</h2>
-    <p>Satu email per rilisan, sehari sebelum toko dibuka. Tidak lebih.</p>
-  </div>
-  <form class="nl-form" novalidate>
-    <label for="nl-email" class="label">Alamat email</label>
-    <div class="nl-form__row">
-      <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required aria-describedby="nl-msg">
-      <button class="btn btn--primary" type="submit">Daftar</button>
-    </div>
-    <p id="nl-msg" class="nl-form__msg" role="status"></p>
-  </form>
-</section>
 <footer class="footer">
-  <div class="footer__top">
-    <div class="footer__brand">
-      <span class="wordmark__name">Senjakala</span>
-      <p>Pakaian &amp; Arsip. [Kota], Indonesia.</p>
-    </div>
+  <div class="footer__ig">
+    <p class="footer__ig-label">Temukan kami di Instagram</p>
+    <a href="#">[@akun_instagram]</a>
+  </div>
+  <div class="footer__cols">
     <nav aria-label="Belanja"><h3>Belanja</h3>
       <a href="toko.html">Semua produk</a><a href="toko.html#outerwear">Outerwear</a><a href="toko.html#kaos">Kaos</a><a href="arsip.html">Arsip</a>
     </nav>
@@ -94,6 +77,18 @@ const FOOTER = `
     <nav aria-label="Ikuti"><h3>Ikuti</h3>
       <a href="#">Instagram</a><a href="#">TikTok</a><a href="#">[WhatsApp]</a>
     </nav>
+    <section class="footer__nl" aria-labelledby="nl-title">
+      <h3 id="nl-title">Kabar sebelum rilis</h3>
+      <p>Satu email per rilisan, sehari sebelum toko dibuka.</p>
+      <form class="nl-form" novalidate>
+        <label for="nl-email" class="visually-hidden">Alamat email</label>
+        <div class="nl-form__row">
+          <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required aria-describedby="nl-msg">
+          <button class="btn" type="submit">Daftar</button>
+        </div>
+        <p id="nl-msg" class="nl-form__msg" role="status"></p>
+      </form>
+    </section>
   </div>
   <div class="footer__bottom">
     <span>© 2026 Senjakala. Brand dummy untuk prototipe.</span>
@@ -106,7 +101,7 @@ const FOOTER = `
     <button class="icon-btn" type="button" data-close aria-label="Tutup menu"><svg><use href="#i-close"/></svg></button>
   </div>
   <nav class="drawer__nav" aria-label="Menu ponsel"><a href="index.html"${page === 'beranda' ? ' aria-current="page"' : ''}>Beranda</a>${navLinks}</nav>
-  <div class="drawer__foot"><a href="#">Akun</a><a href="toko.html">Cari</a></div>
+  <div class="drawer__foot"><a href="#">Akun</a>${CURRENCY}</div>
 </dialog>
 <dialog class="drawer drawer--right" id="cart" aria-labelledby="cart-title">
   <div class="drawer__head">
@@ -134,26 +129,88 @@ function garment(p, cls = '') {
   return `<svg class="ph__garment ${cls}" style="color:${p.tint}" aria-hidden="true"><use href="#g-${p.shape}"/></svg>`;
 }
 
+function badgeOf(p) {
+  const v = Object.values(p.sizes);
+  const avail = v.filter(Boolean).length;
+  if (!avail) return '<span class="badge">Habis</span>';
+  if (v.length > 1 && avail <= 2) return '<span class="badge">Stok sedikit</span>';
+  return p.badge ? `<span class="badge badge--accent">${p.badge}</span>` : '';
+}
+
+let cardSeq = 0;
 function card(p) {
   const soldOut = isSoldOut(p);
-  const badge = soldOut ? '<span class="badge badge--soldout">Habis</span>' : p.badge ? `<span class="badge">${p.badge}</span>` : '';
+  const qid = `q-${p.id}-${++cardSeq}`;
   const sizes = Object.entries(p.sizes).map(([s, ok]) =>
     `<button type="button" class="size" data-add="${p.id}" data-size="${s}" ${ok ? '' : 'disabled'}
       aria-label="Tambah ${p.name} ukuran ${sizeLabel(s)} ke keranjang${ok ? '' : ', habis'}">${sizeLabel(s)}</button>`
   ).join('');
   return `
     <li class="card${soldOut ? ' is-soldout' : ''}">
-      <a class="card__link" href="produk.html#${p.id}">
-        <div class="card__media ph" style="background-color:${p.bg}">${garment(p)}${badge}</div>
-        <div class="card__info">
-          <h3 class="card__name">${p.name}<span class="card__color">${p.color}</span></h3>
-          <span class="card__price">${rupiah(p.price)}</span>
-        </div>
-      </a>
-      <div class="sizes" role="group" aria-label="Tambah cepat, pilih ukuran ${p.name}">
-        ${soldOut ? '<span class="sizes__hint">Habis. Tidak dicetak ulang.</span>' : sizes}
+      <div class="card__media">
+        <a class="card__img ph ph--plain" href="produk.html#${p.id}" tabindex="-1" aria-hidden="true">${garment(p)}</a>
+        ${badgeOf(p)}
+        ${soldOut ? '' : `
+        <button type="button" class="icon-btn card__quick" aria-expanded="false" aria-controls="${qid}" aria-label="Tambah cepat ${p.name}"><svg><use href="#i-bagplus"/></svg></button>
+        <div class="card__sizes" id="${qid}" role="group" aria-label="Pilih ukuran ${p.name}" hidden>${sizes}</div>`}
       </div>
+      <a class="card__name" href="produk.html#${p.id}">${p.name} - ${p.color}</a>
+      <p class="card__price">${rupiah(p.price)}</p>
     </li>`;
+}
+
+// buka/tutup pilihan ukuran di kartu
+document.addEventListener('click', (e) => {
+  const q = e.target.closest('.card__quick');
+  $$('.card__quick[aria-expanded="true"]').forEach((b) => {
+    if (b !== q) { b.setAttribute('aria-expanded', 'false'); $('#' + b.getAttribute('aria-controls')).hidden = true; }
+  });
+  if (!q) return;
+  const open = q.getAttribute('aria-expanded') !== 'true';
+  q.setAttribute('aria-expanded', open);
+  const panel = $('#' + q.getAttribute('aria-controls'));
+  panel.hidden = !open;
+  if (open) panel.querySelector('.size:not(:disabled)')?.focus();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const open = $('.card__quick[aria-expanded="true"]');
+  if (open) { open.click(); open.focus(); }
+});
+
+/* ---------- carousel ---------- */
+function initRail(rail) {
+  const track = $('.rail__track', rail);
+  const prev = $('.rail__btn--prev', rail);
+  const next = $('.rail__btn--next', rail);
+  const step = () => track.clientWidth * 0.8;
+  const update = () => {
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const img = $('.card__img', track);
+    if (img) rail.style.setProperty('--rail-mid', img.offsetHeight / 2 + 'px');
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('keydown', (e) => {
+    if (e.target !== track) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  const railObserver = new ResizeObserver(update);
+  railObserver.observe(track);
+  update();
+}
+
+function renderRail(el, list, label) {
+  el.innerHTML = `
+    <div class="rail">
+      <button type="button" class="rail__btn rail__btn--prev" aria-label="Produk sebelumnya"><svg><use href="#i-arrow"/></svg></button>
+      <ul class="rail__track" tabindex="0" aria-label="${label}, geser untuk melihat lebih banyak">${list.map(card).join('')}</ul>
+      <button type="button" class="rail__btn rail__btn--next" aria-label="Produk berikutnya"><svg><use href="#i-arrow"/></svg></button>
+    </div>`;
+  initRail($('.rail', el));
 }
 
 document.addEventListener('click', (e) => {
@@ -181,7 +238,7 @@ function renderCart() {
     const p = byId(item.id);
     return `
       <li class="cart-item">
-        <a class="cart-item__media ph" href="produk.html#${p.id}" style="background-color:${p.bg}" aria-label="${p.name}">${garment(p)}</a>
+        <a class="cart-item__media ph ph--plain" href="produk.html#${p.id}" aria-label="${p.name}">${garment(p)}</a>
         <div>
           <p class="cart-item__name">${p.name}</p>
           <p class="cart-item__meta">${p.color} · ${item.size === 'All' ? 'Satu ukuran' : 'Ukuran ' + item.size}</p>
@@ -260,21 +317,23 @@ function toast(text) {
 
 /* ---------- beranda ---------- */
 if (page === 'beranda') {
-  $('[data-grid]').innerHTML = PRODUCTS.filter((p) => !isSoldOut(p)).slice(0, 4).map(card).join('');
+  renderRail($('[data-rail="baru"]'), PRODUCTS.filter((p) => !isSoldOut(p)).slice(0, 10), 'Rilisan terbaru');
+  renderRail($('[data-rail="atasan"]'), PRODUCTS.filter((p) => ['kaos', 'lengan'].includes(p.cat)), 'Kaos dan atasan');
+  renderRail($('[data-rail="lainnya"]'), PRODUCTS.filter((p) => ['celana', 'aksesori', 'outerwear'].includes(p.cat)), 'Celana, outerwear dan aksesori');
 }
 
 /* ---------- toko ---------- */
 if (page === 'toko') {
   const grid = $('[data-grid]');
-  const sortSel = $('#sort');
-  const countEl = $('[data-count]');
-  const filters = $('[data-filters]');
+  const f = { cat: $('#f-cat'), size: $('#f-size'), price: $('#f-price'), stock: $('#f-stock'), sort: $('#f-sort') };
+  const PAGE = 10;
+  let shown = PAGE;
+
+  f.cat.innerHTML = CATEGORIES.map((c) => `<option value="${c.id}">${c.name}</option>`).join('');
   const valid = CATEGORIES.map((c) => c.id);
-  let cat = valid.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'semua';
+  if (valid.includes(location.hash.slice(1))) f.cat.value = location.hash.slice(1);
 
-  filters.innerHTML = CATEGORIES.map((c) =>
-    `<button type="button" class="chip" data-filter="${c.id}">${c.name}</button>`).join('');
-
+  const PRICES = { semua: () => true, a: (n) => n < 250000, b: (n) => n >= 250000 && n <= 400000, c: (n) => n > 400000 };
   const SORTS = {
     baru: (a, b) => PRODUCTS.indexOf(a) - PRODUCTS.indexOf(b),
     murah: (a, b) => a.price - b.price,
@@ -283,33 +342,44 @@ if (page === 'toko') {
   };
 
   function render() {
-    $$('[data-filter]').forEach((b) => {
-      const on = b.dataset.filter === cat;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on);
-    });
-    let list = cat === 'semua' ? [...PRODUCTS] : PRODUCTS.filter((p) => p.cat === cat);
-    if ($('#instock').checked) list = list.filter((p) => !isSoldOut(p));
-    list.sort(SORTS[sortSel.value]);
-    // barang habis selalu di akhir
+    let list = PRODUCTS.filter((p) =>
+      (f.cat.value === 'semua' || p.cat === f.cat.value) &&
+      (f.size.value === 'semua' || p.sizes[f.size.value]) &&
+      PRICES[f.price.value](p.price) &&
+      (f.stock.value === 'semua' || !isSoldOut(p)));
+    list.sort(SORTS[f.sort.value]);
     list.sort((a, b) => isSoldOut(a) - isSoldOut(b));
-    countEl.textContent = `${list.length} produk`;
-    grid.innerHTML = list.length ? list.map(card).join('') : '<li class="empty">Tidak ada produk yang cocok. Coba kategori lain.</li>';
-    $('[data-page-title]').textContent = CATEGORIES.find((c) => c.id === cat).name === 'Semua' ? 'Semua Produk' : CATEGORIES.find((c) => c.id === cat).name;
+    const name = CATEGORIES.find((c) => c.id === f.cat.value).name;
+    $('[data-page-title]').textContent = f.cat.value === 'semua' ? 'Semua Produk' : name;
+    $('[data-count]').textContent = `${list.length} produk`;
+    $('[data-reset]').hidden = Object.values(f).every((s) => s.selectedIndex === 0);
+    grid.innerHTML = list.length ? list.slice(0, shown).map(card).join('') : '<li class="empty">Tidak ada produk yang cocok. Coba ubah filter.</li>';
+    const rest = list.length - shown;
+    $('[data-more]').hidden = rest <= 0;
+    $('[data-more-note]').textContent = rest > 0 ? `Menampilkan ${shown} dari ${list.length} produk` : '';
   }
 
-  filters.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-filter]');
-    if (!b) return;
-    cat = b.dataset.filter;
-    history.replaceState(null, '', cat === 'semua' ? location.pathname : '#' + cat);
+  Object.values(f).forEach((sel) => sel.addEventListener('change', () => {
+    shown = PAGE;
+    if (sel === f.cat) history.replaceState(null, '', f.cat.value === 'semua' ? location.pathname : '#' + f.cat.value);
+    render();
+  }));
+  $('[data-more] button').addEventListener('click', () => {
+    const first = grid.children.length;
+    shown += PAGE;
+    render();
+    grid.children[first]?.querySelector('.card__name')?.focus();
+  });
+  $('[data-reset]').addEventListener('click', () => {
+    Object.values(f).forEach((s) => (s.selectedIndex = 0));
+    history.replaceState(null, '', location.pathname);
+    shown = PAGE;
     render();
   });
-  sortSel.addEventListener('change', render);
-  $('#instock').addEventListener('change', render);
   addEventListener('hashchange', () => {
     const h = location.hash.slice(1);
-    cat = valid.includes(h) ? h : 'semua';
+    f.cat.value = valid.includes(h) ? h : 'semua';
+    shown = PAGE;
     render();
   });
   render();
@@ -337,7 +407,7 @@ if (page === 'produk') {
       </nav>
       <div class="pdp">
         <div class="pdp__gallery">
-          <figure class="ph pdp__main" style="background-color:${p.bg}">${garment(p)}<figcaption class="ph__tag">Foto depan · ganti dengan aset</figcaption>${soldOut ? '<span class="badge badge--soldout">Habis</span>' : p.badge ? `<span class="badge">${p.badge}</span>` : ''}</figure>
+          <figure class="ph ph--plain pdp__main">${garment(p)}<figcaption class="ph__tag">Foto depan · ganti dengan aset</figcaption>${badgeOf(p)}</figure>
           <figure class="ph pdp__alt">${garment(p, 'is-back')}<figcaption class="ph__tag">Foto belakang</figcaption></figure>
           <figure class="ph pdp__alt pdp__alt--detail" style="background-color:${p.bg}">${garment(p, 'is-detail')}<figcaption class="ph__tag">Detail bahan</figcaption></figure>
         </div>
@@ -381,8 +451,8 @@ if (page === 'produk') {
     });
 
     const related = PRODUCTS.filter((x) => x.id !== p.id && !isSoldOut(x))
-      .sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 4);
-    $('[data-grid]').innerHTML = related.map(card).join('');
+      .sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 8);
+    renderRail($('[data-rail="terkait"]'), related, 'Produk terkait');
   }
 
   addEventListener('hashchange', () => { renderProduct(); scrollTo(0, 0); });
@@ -419,7 +489,7 @@ if (page === 'arsip') {
         </summary>
         <div class="arc__body">
           <div class="arc__thumbs" aria-hidden="true">
-            ${['tee', 'long', 'pants'].map((s, i) => `<div class="ph" style="background-color:${['#D9CFBB', '#CFC6B2', '#E2D9C6'][i]}"><svg class="ph__garment" style="color:#4A4239"><use href="#g-${s}"/></svg></div>`).join('')}
+            ${['tee', 'long', 'pants'].map((s) => `<div class="ph ph--plain"><svg class="ph__garment" style="color:#4A4239"><use href="#g-${s}"/></svg></div>`).join('')}
           </div>
           <div>
             <p>${a.text}</p>

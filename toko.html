@@ -7,24 +7,40 @@
   <meta name="description" content="Semua produk Senjakala: outerwear, kaos, lengan panjang, celana, topi dan tas.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IM+Fell+English:ital@0;1&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="toko">
   <main id="main">
     <header class="page-head">
-      <p class="label">Toko</p>
       <h1 class="page-head__title" data-page-title>Semua Produk</h1>
-      <p class="page-head__lede">Rilisan Arsip 07 dan sisa stok dari koleksi sebelumnya. Barang yang habis tidak dicetak ulang.</p>
     </header>
 
-    <div class="toolbar">
-      <div class="filters" role="group" aria-label="Saring kategori" data-filters></div>
-      <div class="toolbar__right">
-        <label class="check"><input type="checkbox" id="instock"> <span>Hanya yang tersedia</span></label>
-        <label class="select">
-          <span class="label">Urutkan</span>
-          <select id="sort">
+    <div class="filters-bar">
+      <div class="filters-bar__group">
+        <label class="filter"><span>Kategori</span><select id="f-cat"></select></label>
+        <label class="filter"><span>Ukuran</span>
+          <select id="f-size">
+            <option value="semua">Semua ukuran</option>
+            <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+          </select>
+        </label>
+        <label class="filter"><span>Harga</span>
+          <select id="f-price">
+            <option value="semua">Semua harga</option>
+            <option value="a">Di bawah Rp 250.000</option>
+            <option value="b">Rp 250.000 – Rp 400.000</option>
+            <option value="c">Di atas Rp 400.000</option>
+          </select>
+        </label>
+        <label class="filter"><span>Ketersediaan</span>
+          <select id="f-stock">
+            <option value="semua">Semua</option>
+            <option value="ada">Tersedia</option>
+          </select>
+        </label>
+        <label class="filter"><span>Urutkan</span>
+          <select id="f-sort">
             <option value="baru">Terbaru</option>
             <option value="murah">Harga terendah</option>
             <option value="mahal">Harga tertinggi</option>
@@ -32,11 +48,18 @@
           </select>
         </label>
       </div>
+      <div class="filters-bar__meta">
+        <p class="count" data-count aria-live="polite"></p>
+        <button type="button" class="link-btn" data-reset hidden>Hapus filter</button>
+      </div>
     </div>
 
     <section class="section section--tight" aria-label="Daftar produk">
-      <p class="count" data-count aria-live="polite"></p>
       <ul class="grid" data-grid></ul>
+      <div class="more" data-more hidden>
+        <p data-more-note></p>
+        <button type="button" class="btn btn--secondary">Muat lebih banyak</button>
+      </div>
     </section>
   </main>
 

@@ -7,45 +7,44 @@
   <meta name="description" content="Senjakala: pakaian harian berpotongan longgar, dicetak dalam jumlah terbatas. Rilisan baru setiap bulan.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IM+Fell+English:ital@0;1&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="beranda">
   <main id="main">
-    <section class="hero">
-      <div class="hero__text">
-        <p class="label">Arsip 07 · Musim Hujan</p>
-        <h1 class="hero__title">Dipakai lama,<br><em>makin</em> jadi milikmu.</h1>
-        <p class="hero__lede">Kaos tebal, kemeja kerja, dan celana longgar yang dijahit untuk dipakai bertahun-tahun. Setiap rilisan dicetak sekali, lalu masuk arsip.</p>
-        <div class="hero__cta">
-          <a class="btn btn--primary" href="toko.html">Belanja rilisan terbaru</a>
-          <a class="btn btn--quiet" href="lookbook.html">Lihat lookbook</a>
-        </div>
+    <!-- Banner kampanye (seperti banner rilis/sale di referensi) -->
+    <section class="banner" aria-labelledby="banner-title">
+      <div class="banner__media ph ph--dark">
+        <svg class="ph__garment g1" style="color:#8C7D63" aria-hidden="true"><use href="#g-jacket"/></svg>
+        <svg class="ph__garment g2" style="color:#5E2A20" aria-hidden="true"><use href="#g-hood"/></svg>
+        <span class="ph__tag">Banner kampanye · ganti dengan aset</span>
       </div>
-      <figure class="hero__media ph ph--dark">
-        <svg class="ph__garment" style="color:#8C7D63" aria-hidden="true"><use href="#g-jacket"/></svg>
-        <figcaption class="ph__tag">Foto kampanye · ganti dengan aset</figcaption>
-        <span class="hero__stamp" aria-hidden="true">No. 07</span>
-      </figure>
+      <span class="banner__frame" aria-hidden="true"></span>
+      <span class="banner__stamp" aria-hidden="true">No. 07</span>
+      <div class="banner__text">
+        <p class="label">Rilisan baru · Arsip 07</p>
+        <h1 id="banner-title" class="banner__title">Lampu <em>Teplok</em></h1>
+        <p class="banner__lede">Kaos tebal, kemeja kerja, dan celana longgar dalam warna jelaga dan kayu tua. Dicetak sekali, lalu masuk arsip.</p>
+        <a class="btn btn--light" href="toko.html">Belanja sekarang</a>
+      </div>
     </section>
 
-    <nav class="cats" aria-label="Kategori">
-      <a href="toko.html#outerwear"><span>01</span>Outerwear</a>
-      <a href="toko.html#kaos"><span>02</span>Kaos</a>
-      <a href="toko.html#lengan"><span>03</span>Lengan Panjang</a>
-      <a href="toko.html#celana"><span>04</span>Celana</a>
-      <a href="toko.html#aksesori"><span>05</span>Topi &amp; Tas</a>
-    </nav>
-
-    <section class="section" aria-labelledby="rilisan-title">
-      <div class="section__head">
-        <div>
-          <p class="label">Rilisan terbaru</p>
-          <h2 id="rilisan-title" class="h2">Baru di toko</h2>
-        </div>
-        <a class="btn btn--quiet" href="toko.html">Lihat semua produk</a>
+    <section class="section" aria-labelledby="baru-title">
+      <div class="sec-head">
+        <p class="label">Arsip 07</p>
+        <h2 id="baru-title" class="h2">Rilisan Terbaru</h2>
+        <a class="btn btn--quiet" href="toko.html">Lihat semua</a>
       </div>
-      <ul class="grid" data-grid></ul>
+      <div data-rail="baru"></div>
+    </section>
+
+    <section class="section" aria-labelledby="atasan-title">
+      <div class="sec-head">
+        <p class="label">Kaos &amp; lengan panjang</p>
+        <h2 id="atasan-title" class="h2">Atasan</h2>
+        <a class="btn btn--quiet" href="toko.html#kaos">Lihat semua kaos</a>
+      </div>
+      <div data-rail="atasan"></div>
     </section>
 
     <section class="lookbook" aria-labelledby="lookbook-title">
@@ -73,17 +72,13 @@
       </div>
     </section>
 
-    <section class="teasers" aria-label="Jelajahi">
-      <a class="teaser" href="tentang.html">
-        <p class="label">Tentang</p>
-        <h2 class="teaser__title">Kami membuat sedikit, menjahitnya dengan benar, lalu <em>berhenti.</em></h2>
-        <span class="btn btn--quiet">Cerita kami <svg class="i"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="teaser" href="arsip.html">
-        <p class="label">Arsip</p>
-        <h2 class="teaser__title">Koleksi yang sudah lewat, dan yang masih <em>tersisa.</em></h2>
-        <span class="btn btn--quiet">Buka arsip <svg class="i"><use href="#i-arrow"/></svg></span>
-      </a>
+    <section class="section" aria-labelledby="lainnya-title">
+      <div class="sec-head">
+        <p class="label">Outerwear, celana &amp; aksesori</p>
+        <h2 id="lainnya-title" class="h2">Lengkapi Look</h2>
+        <a class="btn btn--quiet" href="toko.html">Lihat semua</a>
+      </div>
+      <div data-rail="lainnya"></div>
     </section>
   </main>
 

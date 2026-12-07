@@ -3,7 +3,7 @@
 // Urutan array = urutan rilis (paling atas = paling baru).
 const PRODUCTS = [
   { id: 'jaket-teplok', name: 'Jaket Kerja Teplok', color: 'Jelaga', cat: 'outerwear', price: 689000, shape: 'jacket', tint: '#3B342A', bg: '#D9CFBB', badge: 'Baru', sizes: { S: 1, M: 1, L: 1, XL: 0 } },
-  { id: 'kaos-kafan', name: 'Kaos Tebal Kafan', color: 'Putih Gading', cat: 'kaos', price: 249000, shape: 'tee', tint: '#F3EDE0', bg: '#B9AC93', badge: 'Baru', sizes: { S: 1, M: 1, L: 1, XL: 1 } },
+  { id: 'kaos-kafan', name: 'Kaos Tebal Kafan', color: 'Putih Gading', cat: 'kaos', price: 249000, shape: 'tee', tint: '#FBF8F1', bg: '#B9AC93', badge: 'Baru', sizes: { S: 1, M: 1, L: 1, XL: 1 } },
   { id: 'kemeja-hitam', name: 'Kemeja Kerja', color: 'Hitam', cat: 'lengan', price: 389000, shape: 'shirt', tint: '#22201C', bg: '#E2D9C6', badge: 'Restock', sizes: { S: 0, M: 1, L: 1, XL: 0 } },
   { id: 'hoodie-pasar', name: 'Hoodie Pasar Malam', color: 'Arang', cat: 'outerwear', price: 549000, shape: 'hood', tint: '#2B2925', bg: '#CFC6B2', sizes: { S: 0, M: 1, L: 1, XL: 1 } },
   { id: 'lp-teplok', name: 'Lengan Panjang Teplok', color: 'Marun', cat: 'lengan', price: 329000, shape: 'long', tint: '#6B2A20', bg: '#DDD3C0', sizes: { S: 1, M: 1, L: 1, XL: 1 } },
@@ -11,7 +11,7 @@ const PRODUCTS = [
   { id: 'kaos-pasar', name: 'Kaos Grafis Pasar Malam', color: 'Hitam Pudar', cat: 'kaos', price: 269000, shape: 'tee', tint: '#34312C', bg: '#D6CCB5', sizes: { S: 1, M: 0, L: 1, XL: 1 } },
   { id: 'sweat-kabut', name: 'Sweatpants Kabut', color: 'Abu Kabut', cat: 'celana', price: 399000, shape: 'pants', tint: '#8C877D', bg: '#E4DBC8', sizes: { S: 1, M: 1, L: 1, XL: 0 } },
   { id: 'topi-lumut', name: 'Topi Enam Panel', color: 'Hijau Lumut', cat: 'aksesori', price: 189000, shape: 'cap', tint: '#3E4A33', bg: '#D6CCB5', sizes: { All: 1 } },
-  { id: 'tas-arsip', name: 'Tas Kanvas Arsip', color: 'Natural', cat: 'aksesori', price: 159000, shape: 'tote', tint: '#CDBE9C', bg: '#56504A', sizes: { All: 1 } },
+  { id: 'tas-arsip', name: 'Tas Kanvas Arsip', color: 'Natural', cat: 'aksesori', price: 159000, shape: 'tote', tint: '#C2AE84', bg: '#56504A', sizes: { All: 1 } },
   { id: 'kaos-rumah-abu', name: 'Kaos Grafis Rumah Abu', color: 'Abu Pudar', cat: 'kaos', price: 269000, shape: 'tee', tint: '#7E7A72', bg: '#E4DBC8', sizes: { S: 0, M: 0, L: 0, XL: 0 } },
   { id: 'jaket-stasiun', name: 'Jaket Kanvas Stasiun', color: 'Hijau Zaitun', cat: 'outerwear', price: 729000, shape: 'jacket', tint: '#4B4A33', bg: '#DDD3C0', sizes: { S: 0, M: 0, L: 0, XL: 0 } },
 ];
