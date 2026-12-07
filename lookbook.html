@@ -7,31 +7,34 @@
   <meta name="description" content="Lookbook Arsip 07, Lampu Teplok.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Roboto+Condensed:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="lookbook" class="is-dark">
+<body data-page="lookbook">
   <main id="main">
-    <header class="page-head page-head--dark">
-      <p class="label">Lookbook · Arsip 07</p>
-      <h1 class="page-head__title">Lampu <em>Teplok</em></h1>
-      <p class="page-head__lede">Dipotret di rumah kayu di pinggir kota, saat listrik padam dan yang tersisa cahaya lampu minyak. Warnanya kami ambil dari situ: jelaga, kayu tua, kain kafan yang menguning.</p>
-      <dl class="credits">
-        <div><dt>Foto</dt><dd>[Nama fotografer]</dd></div>
-        <div><dt>Model</dt><dd>[Nama model]</dd></div>
-        <div><dt>Lokasi</dt><dd>[Lokasi pemotretan]</dd></div>
-      </dl>
+    <header class="page-head page-head--lb">
+      <h1 class="page-head__title">Look Book</h1>
+      <p class="lb-note">Foto contoh. Ganti dengan foto lookbook asli.</p>
     </header>
 
-    <section class="looks-wrap" aria-label="Foto lookbook">
-      <div class="looks" data-looks></div>
-    </section>
-
-    <section class="lookbook-cta">
-      <p>Semua potongan di lookbook ini tersedia di toko sampai stok habis.</p>
-      <a class="btn btn--light" href="toko.html">Belanja Arsip 07</a>
+    <section class="lb" aria-label="Foto lookbook">
+      <ul class="lb-grid" data-looks></ul>
     </section>
   </main>
+
+  <!-- Tampilan penuh saat foto diklik -->
+  <dialog class="lightbox" id="lightbox" aria-label="Foto lookbook">
+    <div class="lightbox__head">
+      <span class="lightbox__count" data-lb-count aria-live="polite"></span>
+      <button class="icon-btn" type="button" data-close aria-label="Tutup"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="lightbox__stage">
+      <button type="button" class="rail__btn rail__btn--prev lightbox__nav" data-lb-prev aria-label="Foto sebelumnya"><svg><use href="#i-arrow"/></svg></button>
+      <figure class="lightbox__fig" data-lb-stage></figure>
+      <button type="button" class="rail__btn rail__btn--next lightbox__nav" data-lb-next aria-label="Foto berikutnya"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+    <p class="lightbox__items" data-lb-items></p>
+  </dialog>
 
   <script src="data.js"></script>
   <script src="main.js"></script>

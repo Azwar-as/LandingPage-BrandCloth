@@ -459,44 +459,80 @@ if (page === 'produk') {
   renderProduct();
 }
 
-/* ---------- lookbook ---------- */
+/* ---------- lookbook (galeri ala referensi + tampilan penuh) ---------- */
 if (page === 'lookbook') {
-  $('[data-looks]').innerHTML = LOOKS.map((l) => `
-    <figure class="look${l.tall ? ' look--tall' : ''}">
-      <div class="ph ph--sepia look__media">
-        <svg class="ph__garment" style="color:${l.tint}" aria-hidden="true"><use href="#g-${l.shape}"/></svg>
-        <span class="ph__tag">Foto look · ganti dengan aset</span>
-      </div>
-      <figcaption>
-        <span class="look__no">Look ${l.no}</span>
-        <span class="look__title">${l.title}</span>
-        <span class="look__items">${l.items.map((id) => `<a href="produk.html#${id}">${byId(id).name}</a>`).join('')}</span>
-      </figcaption>
-    </figure>`).join('');
+  const n = LOOKS.length;
+  const ratioNum = (r) => { const [w, h] = r.split('/').map(Number); return w / h; };
+  const media = (l) => {
+    if (l.type === 'poster') {
+      return `<div class="ph lb-poster" style="aspect-ratio:${l.ratio}">
+        <span class="lb-poster__small">${l.small[0]}</span>
+        <span class="lb-poster__big">${l.big}</span>
+        <span class="lb-poster__small">${l.small[1]}</span>
+      </div>`;
+    }
+    const w = Math.min(60, 84 / l.g.length);
+    return `<div class="ph lb-photo" style="aspect-ratio:${l.ratio};background-color:${l.bg}">
+      ${l.g.map(([shape, tint]) => `<svg style="color:${tint};width:${w}%" aria-hidden="true"><use href="#g-${shape}"/></svg>`).join('')}
+    </div>`;
+  };
+
+  $('[data-looks]').innerHTML = LOOKS.map((l, i) => `
+    <li class="lb-item">
+      <button type="button" class="lb-tile" data-i="${i}" aria-label="Buka foto ${i + 1} dari ${n}">${media(l)}</button>
+    </li>`).join('');
+
+  const box = $('#lightbox');
+  const stage = $('[data-lb-stage]');
+  let cur = 0;
+  function show(i) {
+    cur = (i + n) % n;
+    const l = LOOKS[cur];
+    stage.style.setProperty('--r', ratioNum(l.ratio));
+    stage.innerHTML = media(l);
+    $('[data-lb-count]').textContent = `${cur + 1} / ${n}`;
+    const items = (l.items || []).map((id) => byId(id)).filter(Boolean);
+    $('[data-lb-items]').innerHTML = items.length
+      ? `<span>Dipakai di foto ini:</span>${items.map((p) => `<a href="produk.html#${p.id}">${p.name}</a>`).join('')}`
+      : '<a href="toko.html">Belanja Arsip 07</a>';
+  }
+  $('[data-looks]').addEventListener('click', (e) => {
+    const t = e.target.closest('.lb-tile');
+    if (!t) return;
+    show(+t.dataset.i);
+    box.showModal();
+  });
+  $('[data-lb-prev]').addEventListener('click', () => show(cur - 1));
+  $('[data-lb-next]').addEventListener('click', () => show(cur + 1));
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+  });
+  // browser mengembalikan fokus ke foto yang pertama dibuka; pindahkan ke foto terakhir dilihat
+  box.addEventListener('close', () => setTimeout(() => $(`.lb-tile[data-i="${cur}"]`)?.focus()));
 }
 
 /* ---------- arsip ---------- */
 if (page === 'arsip') {
-  $('[data-archive]').innerHTML = ARCHIVE.map((a) => `
-    <li>
-      <details class="arc">
-        <summary>
-          <span class="archive__no">${a.no}</span>
-          <span class="archive__name">${a.name}</span>
-          <span class="archive__season">${a.season}</span>
-          <span class="archive__status${a.live ? ' is-live' : ''}">${a.status}</span>
-          <span class="arc__toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="arc__body">
-          <div class="arc__thumbs" aria-hidden="true">
-            ${['tee', 'long', 'pants'].map((s) => `<div class="ph ph--plain"><svg class="ph__garment" style="color:#4A4239"><use href="#g-${s}"/></svg></div>`).join('')}
-          </div>
-          <div>
-            <p>${a.text}</p>
-            ${a.live ? '<a class="btn btn--primary" href="toko.html">Belanja koleksi ini</a>' : '<p class="arc__note">Koleksi ini sudah habis dan tidak dicetak ulang.</p>'}
-          </div>
-        </div>
-      </details>
-    </li>`).join('');
+  $('[data-archive]').innerHTML = ARCHIVE.map((a) => {
+    const [g1, g2, g3] = a.shapes;
+    const collab = a.kind === 'kolaborasi';
+    return `
+    <li class="arc-entry">
+      <figure class="arc-entry__media ph">
+        <svg class="ph__garment" style="color:${g1[1]}" aria-hidden="true"><use href="#g-${g1[0]}"/></svg>
+        <svg class="ph__garment g-b" style="color:${g2[1]}" aria-hidden="true"><use href="#g-${g2[0]}"/></svg>
+        <svg class="ph__garment g-c" style="color:${g3[1]}" aria-hidden="true"><use href="#g-${g3[0]}"/></svg>
+        <figcaption class="ph__tag">Foto ${collab ? 'kolaborasi' : 'koleksi'} · ganti dengan aset</figcaption>
+      </figure>
+      <div class="arc-entry__text">
+        <span class="arc-entry__kind${collab ? ' is-collab' : ''}">${collab ? 'Kolaborasi' : 'Koleksi · Arsip ' + a.no}</span>
+        <h2 class="arc-entry__title">${a.title}</h2>
+        <p>${a.text}</p>
+        <div class="arc-entry__meta"><span><b>Isi:</b> ${a.pieces}</span><span><b>Status:</b> ${a.status}</span></div>
+        ${a.live ? '<a class="btn btn--primary" href="toko.html">Belanja koleksi ini</a>' : ''}
+      </div>
+    </li>`;
+  }).join('');
 }
 }

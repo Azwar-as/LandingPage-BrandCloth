@@ -1,68 +1,56 @@
 # DESIGN.md — Senjakala (brand dummy)
 
-Arah: katalog cetak lama yang dipakai di layar modern. Kertas krem, tinta hitam,
-satu aksen merah marun. Huruf serif bergaya letterpress untuk judul, grotesk rapi
-untuk semua teks fungsional. Tanpa gradien, tanpa bayangan lembut, sudut tajam.
+Arah: toko streetwear lokal. Latar putih bersih, header dan footer hitam pekat,
+huruf condensed tebal kapital, foto produk tanpa kotak di latar putih, dan satu
+aksen cyan menyala yang hanya muncul di atas hitam. Susunan mengikuti pola situs
+referensi (menu kiri, logo tengah, IDR + keranjang + akun kanan; carousel produk;
+arsip berupa entri foto + judul + cerita).
 
 ## Warna (variabel di `styles.css :root`)
 
-| Token        | Nilai     | Peran                                               |
-|--------------|-----------|-----------------------------------------------------|
-| `--paper`    | `#EFE8DA` | Latar utama halaman                                 |
-| `--paper-2`  | `#E4DBC8` | Blok sekunder, hover                                |
-| `--paper-3`  | `#F6F1E7` | Latar foto produk (pengganti latar putih)           |
-| `--line`     | `#C9BDA5` | Garis, border, pemisah                              |
-| `--ink`      | `#1B1A17` | Teks utama, tombol utama, latar section gelap       |
-| `--ink-2`    | `#57524A` | Teks sekunder, keterangan (kontras 6.3:1 di paper)  |
-| `--accent`   | `#7A2E21` | Aksen tunggal: label Baru/Restock, hover link       |
-| `--success`  | `#3E5A3A` | Pesan berhasil (newsletter, keranjang)              |
-| `--error`    | `#A3261B` | Pesan error form                                    |
+| Token            | Nilai     | Peran                                                        |
+|------------------|-----------|--------------------------------------------------------------|
+| `--paper`        | `#FFFFFF` | Latar halaman, latar foto produk                             |
+| `--paper-2`      | `#F2F2F2` | Latar placeholder foto, tombol carousel kiri, hover          |
+| `--line`         | `#E2E2E2` | Garis dan border                                             |
+| `--ink`          | `#000000` | Teks, tombol utama, header, footer, label Habis/Stok sedikit |
+| `--ink-2`        | `#5C5C5C` | Teks sekunder (6.7:1 di putih)                               |
+| `--accent`       | `#0A6E7C` | Aksen di latar terang: label Baru/Restock/Kolaborasi, hover  |
+| `--accent-light` | `#00E5FF` | Aksen di latar hitam: judul footer, kata sorotan, badge keranjang |
+| `--muted-dark`   | `#A6A6A6` | Teks sekunder di latar hitam                                 |
 
-Tidak ada dark mode. Section gelap (lookbook, footer) memakai `--ink` sebagai
-latar dan `--paper` sebagai teks.
+Cyan tidak pernah dipakai di atas putih (kontrasnya terlalu rendah).
 
 ## Tipografi
 
-- Display: **IM Fell English** (400, italic). Hanya untuk judul besar dan wordmark.
-- Teks: **Archivo** (400, 500, 600), lebar normal.
-- UI (menu, tombol, nama produk, harga, label): Archivo lebar sempit (`font-stretch: 78%`),
-  600, huruf kapital untuk menu dan label. Meniru huruf condensed di situs referensi.
-
-Skala: 12 / 14 / 16 (body) / 20 / 28 / 40 / 64 / clamp(56px, 9vw, 128px) untuk hero.
-Line-height body 1.6, judul 1.0–1.1. Lebar teks maks 64ch.
-
-## Spasi & layout
-
-Skala 8: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Jarak antar section 96px
-(64px di ponsel). Lebar konten maks 1440px, padding samping 24px / 40px.
-
-## Bentuk
-
-Radius 0 di semua elemen kecuali chip ukuran (radius 999px). Tanpa bayangan.
-Kedalaman lewat garis 1px `--line` dan tekstur grain tipis di seluruh halaman.
+- Judul: **Bebas Neue**, kapital. Kata sorotan (`<em>`) di latar terang jadi huruf
+  bergaris (outline), di latar hitam jadi cyan.
+- Teks & UI: **Roboto Condensed** 400 / 500 / 700. Menu, tombol, label: 700 kapital.
+- Logo dummy: **Permanent Marker** sedikit miring. Ganti dengan logo asli.
 
 ## Komponen
 
-- Tombol utama: latar `--ink`, teks `--paper`, kapital. Hover: latar `--accent`.
-- Tombol sekunder: garis 1px `--ink`, transparan. Hover: latar `--ink`.
-- Tombol quiet: teks bergaris bawah.
-- Fokus: outline 2px `--accent`, offset 3px, di semua elemen interaktif.
-- Kartu produk: gambar 4:5 di `--paper-2`, nama, harga, chip ukuran.
-- Header: bar `--ink` penuh. Menu kapital di kiri, wordmark di tengah, IDR + keranjang + akun di kanan.
-  Di ponsel: hamburger + wordmark di kiri, keranjang + akun di kanan.
-- Kartu produk: gambar 1:1 di latar `--paper-3` polos, nama "Produk - Warna" dan harga rata tengah,
-  label kiri-bawah (Habis / Stok sedikit hitam, Baru / Restock marun), ikon tas+ di kanan-bawah
-  membuka pilihan ukuran untuk tambah cepat.
-- Daftar produk di beranda: carousel geser dengan tombol bulat (kiri terang, kanan hitam).
-- Toko: filter dropdown (kategori, ukuran, harga, ketersediaan, urutkan) dan "Muat lebih banyak".
-- Footer: bar `--ink`, blok "Temukan kami di Instagram" di tengah, lalu kolom link + newsletter.
-- Lookbook tetap tema gelap vintage: foto sepia berbutir, caption serif miring.
+- Header: bar hitam. Desktop: menu kiri, logo tengah, bendera + IDR, keranjang, akun kanan.
+  Ponsel: hamburger + logo kiri, keranjang + akun kanan.
+- Kartu produk: gambar 1:1 di putih, nama "Produk - Warna" dan harga rata tengah,
+  label kiri-bawah, ikon tas+ kanan-bawah untuk tambah cepat (pilih ukuran).
+- Carousel: tombol bulat, kiri abu muda, kanan hitam.
+- Toko: filter dropdown + "Muat lebih banyak".
+- Arsip: entri bergantian foto kiri/kanan, label jenis (Koleksi hitam, Kolaborasi teal),
+  judul Bebas besar, satu paragraf, info isi dan status.
+- Lookbook: seperti referensi, deretan foto tanpa caption di latar putih (masonry 2/3/4 kolom),
+  diselingi poster rilis hitam dengan teks cyan. Klik foto membuka tampilan penuh dengan
+  tombol sebelumnya/berikutnya, panah keyboard, dan link ke produk yang dipakai.
+- Footer: hitam, "Temukan kami di Instagram" cyan di tengah, kolom link + newsletter.
+- Fokus keyboard: outline 2px teal di latar terang, cyan di latar hitam.
+
+## Bentuk & spasi
+
+Sudut tajam di semua elemen kecuali chip ukuran dan tombol bulat. Tanpa bayangan.
+Skala spasi 4/8: 4, 8, 12, 16, 24, 32, 48, 64, 96. Lebar konten maks 1440px.
 
 ## Gambar
 
-Belum ada aset. Semua foto diganti placeholder: siluet SVG pakaian di atas latar
-berwarna dengan pola halftone, diberi label "Ganti dengan foto". Saat aset ada,
-foto produk: latar polos terang, rasio 4:5. Foto kampanye: hitam-putih atau warna
-pudar, berbutir.
-
-Ikon: garis 1.5px, digambar inline (SVG), tanpa emoji.
+Belum ada aset: semua foto adalah siluet SVG berlabel "ganti dengan aset".
+Saat aset ada: foto produk potongan (cut-out) di latar putih, rasio 1:1.
+Foto arsip dan lookbook: foto suasana, rasio 4:3 (arsip) dan 3:4 (lookbook).
