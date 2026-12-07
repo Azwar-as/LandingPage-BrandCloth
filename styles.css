@@ -634,3 +634,39 @@ em { font-style: normal; }
   .lightbox__nav { top: auto; bottom: -56px; transform: none; }
   .lightbox__items { padding-top: 64px; }
 }
+
+/* ---------- tentang ala referensi: satu lembar company profile ---------- */
+.profile { max-width: 960px; margin: var(--s-6) auto 0; border: 1px solid var(--ink); background: #fff; }
+@media (max-width: 999px) { .profile { margin-left: var(--pad); margin-right: var(--pad); } }
+.profile__cover { background: var(--ink); color: #fff; padding: var(--s-7) var(--s-6) 0; display: grid; gap: var(--s-2); }
+.profile__kicker { font: 700 14px/1 var(--f-text); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-light); }
+.profile__brand { font: 400 clamp(44px, 12vw, 150px)/.9 var(--f-logo); transform: rotate(-2deg); transform-origin: left; margin: var(--s-3) 0 var(--s-2); }
+.profile__tag { font: 700 15px/1.2 var(--f-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-dark); }
+.profile__photo { margin: var(--s-6) calc(-1 * var(--s-6)) 0; aspect-ratio: 16/9; }
+.profile__photo .ph__garment { width: auto; height: 70%; }
+.profile__photo .p2 { position: absolute; height: 58%; left: 18%; bottom: 8%; }
+.profile__row { display: grid; gap: var(--s-4); padding: var(--s-7) var(--s-6); border-top: 1px solid var(--ink); }
+.profile__h { font: 400 clamp(36px, 5vw, 56px)/1 var(--f-display); text-transform: uppercase; }
+.profile__body { display: grid; gap: var(--s-4); }
+.profile__body p { color: var(--ink-2); max-width: 60ch; }
+.profile__points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.profile__points h3 { font: 400 28px/1 var(--f-display); text-transform: uppercase; margin-bottom: var(--s-2); }
+.profile__points p { color: var(--ink-2); font-size: 15px; }
+.profile__quote { margin: 0; padding: var(--s-8) var(--s-6); background: var(--ink); color: #fff; }
+.profile__quote p { font: 400 clamp(40px, 6vw, 72px)/.98 var(--f-display); text-transform: uppercase; max-width: 16ch; }
+.profile__quote em { color: var(--accent-light); -webkit-text-stroke: 0; }
+.profile__facts { margin: 0; border-top: 1px solid var(--line); }
+.profile__facts div { display: grid; grid-template-columns: 9em 1fr; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.profile__facts dt { font: 700 13px/1.6 var(--f-text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.profile__facts dd { margin: 0; }
+.profile__end { display: flex; justify-content: space-between; gap: var(--s-3); padding: var(--s-4) var(--s-6); background: var(--ink); color: var(--muted-dark); font: 700 12px/1 var(--f-text); letter-spacing: .14em; text-transform: uppercase; }
+@media (min-width: 760px) {
+  .profile__row { grid-template-columns: 220px 1fr; gap: var(--s-6); align-items: start; }
+  .profile__points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .profile__cover, .profile__row, .profile__quote { padding-left: var(--s-5); padding-right: var(--s-5); }
+  .profile__photo { margin-left: calc(-1 * var(--s-5)); margin-right: calc(-1 * var(--s-5)); }
+  .profile__facts div { grid-template-columns: 1fr; gap: 2px; }
+  .profile__end { padding-left: var(--s-5); padding-right: var(--s-5); }
+}

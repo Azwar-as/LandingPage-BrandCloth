@@ -41,6 +41,9 @@ Cyan tidak pernah dipakai di atas putih (kontrasnya terlalu rendah).
 - Lookbook: seperti referensi, deretan foto tanpa caption di latar putih (masonry 2/3/4 kolom),
   diselingi poster rilis hitam dengan teks cyan. Klik foto membuka tampilan penuh dengan
   tombol sebelumnya/berikutnya, panah keyboard, dan link ke produk yang dipakai.
+- Tentang: seperti referensi (satu gambar company profile), dibuat sebagai satu lembar
+  HTML bergaris hitam, lebar maks 960px: sampul hitam dengan logo besar, Siapa kami,
+  Cara kami bekerja, kutipan hitam-cyan, Sekilas, Kontak & bantuan (#kontak) + FAQ.
 - Footer: hitam, "Temukan kami di Instagram" cyan di tengah, kolom link + newsletter.
 - Fokus keyboard: outline 2px teal di latar terang, cyan di latar hitam.
 
