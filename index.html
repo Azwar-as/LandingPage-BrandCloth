@@ -10,293 +10,84 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <a class="skip" href="#main">Lewati ke konten</a>
-
-  <!-- Ikon & siluet pakaian (placeholder sampai ada foto) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="g-tee" viewBox="0 0 200 220">
-      <path d="M62 32 86 20q14 16 28 0l24 12 36 30-20 22-14-10v124H62V74l-14 10-20-22z"/>
-      <path d="M86 20q14 16 28 0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-    </symbol>
-    <symbol id="g-long" viewBox="0 0 200 220">
-      <path d="M62 32 86 20q14 16 28 0l24 12 22 20 22 120-20 5-22-90v111H62V87l-22 90-20-5 22-120z"/>
-      <path d="M86 20q14 16 28 0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-    </symbol>
-    <symbol id="g-hood" viewBox="0 0 200 220">
-      <path d="M62 44q6-36 38-36t38 36l22 10 22 120-20 5-22-90v111H60V89l-22 90-20-5 22-120z"/>
-      <path d="M80 44q20 22 40 0M74 150h52v30H74z" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-    </symbol>
-    <symbol id="g-jacket" viewBox="0 0 200 220">
-      <path d="M60 30 84 18l16 18 16-18 24 12 22 22 22 120-20 5-22-90v111H60V87l-22 90-20-5 22-120z"/>
-      <path d="M100 36v162M84 18l6 34 10-16 10 16 6-34" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
-      <g fill="rgba(0,0,0,.35)"><circle cx="108" cy="80" r="3"/><circle cx="108" cy="115" r="3"/><circle cx="108" cy="150" r="3"/></g>
-    </symbol>
-    <symbol id="g-pants" viewBox="0 0 200 220">
-      <path d="M62 14h76l10 192h-38l-10-124-10 124H52z"/>
-      <path d="M62 30h76" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-    </symbol>
-    <symbol id="g-cap" viewBox="0 0 200 220">
-      <path d="M40 132q0-70 60-70t60 70z"/>
-      <path d="M40 132q70-12 146 6 4 12-10 12-66-10-136-8z"/>
-      <path d="M100 62v70" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
-    </symbol>
-    <symbol id="g-tote" viewBox="0 0 200 220">
-      <path d="M76 84q0-54 24-54t24 54" fill="none" stroke="currentColor" stroke-width="8"/>
-      <path d="M52 82h96l8 122H44z"/>
-    </symbol>
-    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-  </svg>
-
-  <!-- DUMMY: isi pengumuman -->
-  <div class="announce" aria-label="Pengumuman">
-    <div class="announce__track">
-      <span>Rilisan baru: Arsip 07 “Lampu Teplok” — Jumat, 19.00 WIB</span><span aria-hidden="true">✦</span>
-      <span>Restock kemeja kerja hitam ukuran M & L</span><span aria-hidden="true">✦</span>
-      <span>Pengiriman ke seluruh Indonesia</span><span aria-hidden="true">✦</span>
-      <span aria-hidden="true">Rilisan baru: Arsip 07 “Lampu Teplok” — Jumat, 19.00 WIB</span><span aria-hidden="true">✦</span>
-      <span aria-hidden="true">Restock kemeja kerja hitam ukuran M & L</span><span aria-hidden="true">✦</span>
-      <span aria-hidden="true">Pengiriman ke seluruh Indonesia</span><span aria-hidden="true">✦</span>
-    </div>
-  </div>
-
-  <header class="header">
-    <div class="header__inner">
-      <button class="icon-btn header__menu" type="button" data-open="menu" aria-label="Buka menu">
-        <svg><use href="#i-menu"/></svg>
-      </button>
-      <nav class="nav" aria-label="Utama">
-        <a href="#rilisan">Belanja</a>
-        <a href="#lookbook">Lookbook</a>
-        <a href="#arsip">Arsip</a>
-        <a href="#tentang">Tentang</a>
-      </nav>
-      <a class="wordmark" href="#" aria-label="Senjakala, beranda">
-        <span class="wordmark__name">Senjakala</span>
-        <span class="wordmark__sub">Pakaian &amp; Arsip</span>
-      </a>
-      <div class="utils">
-        <span class="currency" title="Mata uang">IDR</span>
-        <button class="icon-btn hide-sm" type="button" aria-label="Cari"><svg><use href="#i-search"/></svg></button>
-        <button class="icon-btn hide-sm" type="button" aria-label="Akun"><svg><use href="#i-user"/></svg></button>
-        <button class="icon-btn cart-btn" type="button" data-open="cart" aria-label="Keranjang, 0 barang">
-          <svg><use href="#i-bag"/></svg><span class="cart-count" data-cart-count>0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
+<body data-page="beranda">
   <main id="main">
-    <!-- HERO -->
     <section class="hero">
       <div class="hero__text">
         <p class="label">Arsip 07 · Musim Hujan</p>
         <h1 class="hero__title">Dipakai lama,<br><em>makin</em> jadi milikmu.</h1>
         <p class="hero__lede">Kaos tebal, kemeja kerja, dan celana longgar yang dijahit untuk dipakai bertahun-tahun. Setiap rilisan dicetak sekali, lalu masuk arsip.</p>
         <div class="hero__cta">
-          <a class="btn btn--primary" href="#rilisan">Belanja rilisan terbaru</a>
-          <a class="btn btn--quiet" href="#lookbook">Lihat lookbook</a>
+          <a class="btn btn--primary" href="toko.html">Belanja rilisan terbaru</a>
+          <a class="btn btn--quiet" href="lookbook.html">Lihat lookbook</a>
         </div>
       </div>
       <figure class="hero__media ph ph--dark">
-        <svg class="ph__garment" style="color:#8C7D63"><use href="#g-jacket"/></svg>
+        <svg class="ph__garment" style="color:#8C7D63" aria-hidden="true"><use href="#g-jacket"/></svg>
         <figcaption class="ph__tag">Foto kampanye · ganti dengan aset</figcaption>
         <span class="hero__stamp" aria-hidden="true">No. 07</span>
       </figure>
     </section>
 
-    <!-- KATEGORI -->
     <nav class="cats" aria-label="Kategori">
-      <a href="#rilisan" data-jump="outerwear"><span>01</span>Outerwear</a>
-      <a href="#rilisan" data-jump="kaos"><span>02</span>Kaos</a>
-      <a href="#rilisan" data-jump="lengan"><span>03</span>Lengan Panjang</a>
-      <a href="#rilisan" data-jump="celana"><span>04</span>Celana</a>
-      <a href="#rilisan" data-jump="aksesori"><span>05</span>Topi &amp; Tas</a>
+      <a href="toko.html#outerwear"><span>01</span>Outerwear</a>
+      <a href="toko.html#kaos"><span>02</span>Kaos</a>
+      <a href="toko.html#lengan"><span>03</span>Lengan Panjang</a>
+      <a href="toko.html#celana"><span>04</span>Celana</a>
+      <a href="toko.html#aksesori"><span>05</span>Topi &amp; Tas</a>
     </nav>
 
-    <!-- PRODUK -->
-    <section class="section" id="rilisan" aria-labelledby="rilisan-title">
+    <section class="section" aria-labelledby="rilisan-title">
       <div class="section__head">
         <div>
           <p class="label">Rilisan terbaru</p>
-          <h2 id="rilisan-title" class="h2">Toko</h2>
+          <h2 id="rilisan-title" class="h2">Baru di toko</h2>
         </div>
-        <div class="filters" role="group" aria-label="Saring kategori">
-          <button type="button" class="chip is-active" data-filter="semua" aria-pressed="true">Semua</button>
-          <button type="button" class="chip" data-filter="outerwear" aria-pressed="false">Outerwear</button>
-          <button type="button" class="chip" data-filter="kaos" aria-pressed="false">Kaos</button>
-          <button type="button" class="chip" data-filter="lengan" aria-pressed="false">Lengan Panjang</button>
-          <button type="button" class="chip" data-filter="celana" aria-pressed="false">Celana</button>
-          <button type="button" class="chip" data-filter="aksesori" aria-pressed="false">Aksesori</button>
-        </div>
+        <a class="btn btn--quiet" href="toko.html">Lihat semua produk</a>
       </div>
-      <ul class="grid" data-grid aria-live="polite"></ul>
-      <div class="section__foot">
-        <a class="btn btn--secondary" href="#rilisan">Lihat semua produk <svg class="i"><use href="#i-arrow"/></svg></a>
-      </div>
+      <ul class="grid" data-grid></ul>
     </section>
 
-    <!-- LOOKBOOK -->
-    <section class="lookbook" id="lookbook" aria-labelledby="lookbook-title">
+    <section class="lookbook" aria-labelledby="lookbook-title">
       <div class="lookbook__inner">
         <div class="lookbook__intro">
           <p class="label">Lookbook</p>
           <h2 id="lookbook-title" class="h2">Arsip 07,<br><em>Lampu Teplok</em></h2>
           <p>Dipotret di rumah kayu di pinggir kota, saat listrik padam dan yang tersisa cahaya lampu minyak. Warnanya kami ambil dari situ: jelaga, kayu tua, kain kafan yang menguning.</p>
-          <a class="btn btn--light" href="#lookbook">Buka lookbook lengkap</a>
+          <a class="btn btn--light" href="lookbook.html">Buka lookbook lengkap</a>
         </div>
         <div class="lookbook__frames">
-          <figure class="frame frame--tall ph ph--sepia">
-            <svg class="ph__garment" style="color:#3B342A"><use href="#g-hood"/></svg>
-            <figcaption><span>Look 01</span> Hoodie Jelaga, Celana Kerja Kayu</figcaption>
-          </figure>
-          <figure class="frame ph ph--sepia">
-            <svg class="ph__garment" style="color:#6B2A20"><use href="#g-long"/></svg>
-            <figcaption><span>Look 02</span> Lengan Panjang Marun</figcaption>
-          </figure>
-          <figure class="frame ph ph--sepia">
-            <svg class="ph__garment" style="color:#D8CDB6"><use href="#g-tee"/></svg>
-            <figcaption><span>Look 03</span> Kaos Kafan</figcaption>
-          </figure>
+          <a class="frame frame--tall ph ph--sepia" href="lookbook.html">
+            <svg class="ph__garment" style="color:#3B342A" aria-hidden="true"><use href="#g-hood"/></svg>
+            <span class="frame__cap"><span>Look 01</span> Hoodie Jelaga, Celana Kerja Kayu</span>
+          </a>
+          <a class="frame ph ph--sepia" href="lookbook.html">
+            <svg class="ph__garment" style="color:#6B2A20" aria-hidden="true"><use href="#g-long"/></svg>
+            <span class="frame__cap"><span>Look 02</span> Lengan Panjang Marun</span>
+          </a>
+          <a class="frame ph ph--sepia" href="lookbook.html">
+            <svg class="ph__garment" style="color:#D8CDB6" aria-hidden="true"><use href="#g-tee"/></svg>
+            <span class="frame__cap"><span>Look 03</span> Kaos Kafan</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- KOLABORASI -->
-    <section class="section collab" aria-labelledby="collab-title">
-      <figure class="collab__media ph">
-        <svg class="ph__garment" style="color:#2E3A2C"><use href="#g-tote"/></svg>
-        <figcaption class="ph__tag">Foto kolaborasi · ganti dengan aset</figcaption>
-      </figure>
-      <div class="collab__text">
-        <p class="label">Kolaborasi</p>
-        <h2 id="collab-title" class="h2">Senjakala × <em>[Nama Mitra]</em></h2>
-        <p>[Placeholder] Satu paragraf tentang mitra kolaborasi: siapa mereka, apa yang dibuat bersama, dan kenapa kolaborasi ini masuk akal untuk kedua pihak.</p>
-        <dl class="specs">
-          <div><dt>Rilis</dt><dd>[Tanggal]</dd></div>
-          <div><dt>Jumlah</dt><dd>[Jumlah unit]</dd></div>
-          <div><dt>Isi</dt><dd>[Daftar produk]</dd></div>
-        </dl>
-        <a class="btn btn--primary" href="#rilisan">Ingatkan saya saat rilis</a>
-      </div>
-    </section>
-
-    <!-- TENTANG -->
-    <section class="about" id="tentang" aria-labelledby="about-title">
-      <p class="label">Tentang</p>
-      <h2 id="about-title" class="about__quote">Kami membuat sedikit, menjahitnya dengan benar, lalu <em>berhenti.</em></h2>
-      <div class="about__cols">
-        <p>Senjakala lahir dari lemari ayah: jaket kerja yang warnanya pudar tapi jahitannya masih rapat setelah dua puluh tahun. Kami ingin membuat pakaian yang menua dengan cara yang sama.</p>
-        <p>Setiap rilisan punya nomor arsip dan dicetak dalam satu putaran produksi. Kalau habis, tidak dicetak ulang, kecuali beberapa potong dasar yang kami tandai “Restock”.</p>
-        <ul class="facts">
-          <li><span>Bahan</span>[Jenis kain &amp; gramasi]</li>
-          <li><span>Dibuat di</span>[Kota produksi]</li>
-          <li><span>Perawatan</span>Cuci dingin, jemur terbalik</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ARSIP -->
-    <section class="section" id="arsip" aria-labelledby="arsip-title">
-      <div class="section__head">
-        <div>
-          <p class="label">Indeks</p>
-          <h2 id="arsip-title" class="h2">Arsip</h2>
-        </div>
-        <p class="section__note">Koleksi yang sudah lewat. Sebagian masih tersisa dalam ukuran tertentu.</p>
-      </div>
-      <!-- DUMMY: daftar koleksi -->
-      <ol class="archive">
-        <li><a href="#arsip"><span class="archive__no">07</span><span class="archive__name">Lampu Teplok</span><span class="archive__season">Musim Hujan</span><span class="archive__status is-live">Tersedia</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="#arsip"><span class="archive__no">06</span><span class="archive__name">Pasar Malam</span><span class="archive__season">Musim Kemarau</span><span class="archive__status">Sisa sedikit</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="#arsip"><span class="archive__no">05</span><span class="archive__name">Rumah Abu</span><span class="archive__season">Musim Hujan</span><span class="archive__status">Habis</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="#arsip"><span class="archive__no">04</span><span class="archive__name">Kabut Pagi</span><span class="archive__season">Musim Kemarau</span><span class="archive__status">Habis</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="#arsip"><span class="archive__no">03</span><span class="archive__name">Stasiun Lama</span><span class="archive__season">Musim Hujan</span><span class="archive__status">Habis</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
-      </ol>
-    </section>
-
-    <!-- NEWSLETTER -->
-    <section class="newsletter" aria-labelledby="nl-title">
-      <div>
-        <h2 id="nl-title" class="h2">Kabar sebelum rilis.</h2>
-        <p>Satu email per rilisan, sehari sebelum toko dibuka. Tidak lebih.</p>
-      </div>
-      <form class="nl-form" novalidate>
-        <label for="nl-email" class="label">Alamat email</label>
-        <div class="nl-form__row">
-          <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required aria-describedby="nl-msg">
-          <button class="btn btn--primary" type="submit">Daftar</button>
-        </div>
-        <p id="nl-msg" class="nl-form__msg" role="status"></p>
-      </form>
+    <section class="teasers" aria-label="Jelajahi">
+      <a class="teaser" href="tentang.html">
+        <p class="label">Tentang</p>
+        <h2 class="teaser__title">Kami membuat sedikit, menjahitnya dengan benar, lalu <em>berhenti.</em></h2>
+        <span class="btn btn--quiet">Cerita kami <svg class="i"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="teaser" href="arsip.html">
+        <p class="label">Arsip</p>
+        <h2 class="teaser__title">Koleksi yang sudah lewat, dan yang masih <em>tersisa.</em></h2>
+        <span class="btn btn--quiet">Buka arsip <svg class="i"><use href="#i-arrow"/></svg></span>
+      </a>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <span class="wordmark__name">Senjakala</span>
-        <p>Pakaian &amp; Arsip. [Kota], Indonesia.</p>
-      </div>
-      <nav aria-label="Belanja">
-        <h3>Belanja</h3>
-        <a href="#rilisan">Rilisan terbaru</a><a href="#rilisan">Restock</a><a href="#rilisan">Kolaborasi</a><a href="#arsip">Arsip</a>
-      </nav>
-      <nav aria-label="Bantuan">
-        <h3>Bantuan</h3>
-        <a href="#">Panduan ukuran</a><a href="#">Pengiriman</a><a href="#">Penukaran &amp; retur</a><a href="#">Lacak pesanan</a>
-      </nav>
-      <nav aria-label="Ikuti">
-        <h3>Ikuti</h3>
-        <a href="#">Instagram</a><a href="#">TikTok</a><a href="#">[WhatsApp]</a>
-      </nav>
-    </div>
-    <div class="footer__bottom">
-      <span>© 2026 Senjakala. Brand dummy untuk prototipe.</span>
-      <span>Harga dalam Rupiah (IDR)</span>
-    </div>
-  </footer>
-
-  <!-- Menu ponsel -->
-  <dialog class="drawer drawer--left" id="menu" aria-label="Menu">
-    <div class="drawer__head">
-      <span class="label">Menu</span>
-      <button class="icon-btn" type="button" data-close aria-label="Tutup menu"><svg><use href="#i-close"/></svg></button>
-    </div>
-    <nav class="drawer__nav" aria-label="Menu ponsel">
-      <a href="#rilisan" data-close>Belanja</a>
-      <a href="#lookbook" data-close>Lookbook</a>
-      <a href="#arsip" data-close>Arsip</a>
-      <a href="#tentang" data-close>Tentang</a>
-    </nav>
-    <div class="drawer__foot"><a href="#">Akun</a><a href="#">Cari</a></div>
-  </dialog>
-
-  <!-- Keranjang -->
-  <dialog class="drawer drawer--right" id="cart" aria-labelledby="cart-title">
-    <div class="drawer__head">
-      <h2 id="cart-title" class="label">Keranjang (<span data-cart-count>0</span>)</h2>
-      <button class="icon-btn" type="button" data-close aria-label="Tutup keranjang"><svg><use href="#i-close"/></svg></button>
-    </div>
-    <ul class="cart-list" data-cart-list></ul>
-    <div class="cart-empty" data-cart-empty>
-      <p>Keranjang masih kosong.</p>
-      <a class="btn btn--secondary" href="#rilisan" data-close>Lihat rilisan terbaru</a>
-    </div>
-    <div class="drawer__foot cart-foot" data-cart-foot>
-      <div class="cart-total"><span>Subtotal</span><strong data-cart-total>Rp 0</strong></div>
-      <p class="cart-note">Ongkir dihitung saat checkout.</p>
-      <button class="btn btn--primary btn--block" type="button" data-checkout>Checkout</button>
-    </div>
-  </dialog>
-
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
-
+  <script src="data.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produk — Senjakala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="produk">
+  <main id="main">
+    <!-- Diisi oleh main.js dari data.js, berdasarkan #id di alamat (contoh: produk.html#kaos-kafan) -->
+    <div class="section section--tight" data-product></div>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section__head">
+        <h2 id="related-title" class="h2">Mungkin juga cocok</h2>
+        <a class="btn btn--quiet" href="toko.html">Lihat semua produk</a>
+      </div>
+      <ul class="grid" data-grid></ul>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
